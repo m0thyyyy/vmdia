@@ -5,17 +5,18 @@ this is my first bash project. as it is written in the description, this is a bu
 in the end, i hope to develop this to a full-fledged instrument, but now it will be just a bundle.
 
 # scripts list:
-- vmdia_web_interfaces - should be executed on host, lists all vm's and their network adapters, so you can easily see if, for example, you forgot to disconnect the second adapter from NAT
+## vmdia_web_interfaces
+should be executed on host, lists all vm's and their network adapters, so you can easily see if, for example, you forgot to disconnect the second adapter from NAT
 
 ### installation:
 ```bash
 git clone https://github.com/m0thyyyy/vmdia
 cd vmdia
-chmod +x vmdia_web_interfaces
+chmod +x vmdia_web_interfaces.sh
 ```
 ### usage:
 ```bash
-./vmdia_web_interfaces
+./vmdia_web_interfaces.sh
 ```
 
 # conclusion
