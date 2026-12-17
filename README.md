@@ -19,6 +19,20 @@ chmod +x vmdia_web_interfaces.sh
 ./vmdia_web_interfaces.sh
 ```
 
+## vmdia_net_isolation
+executed on vm's, testing isolation from internet. shows if your machine is connected to internet, also checks if there is MAC collision. you can also specify a log file - a command output will be written there. with <-o> argument you can see command output right in terminal.
+
+### installation:
+```bash
+git clone https://github.com/m0thyyyy/vmdia
+cd vmdia
+chmod +x vmdia_net_isolation.sh
+```
+### usage:
+```bash
+./vmdia_net_isolation.sh [log_file] [-o]
+```
+
 # conclusion
 for now, that's all.
 you can use it any way you want, i would be happy if my work is useful for someone else. and if you're a content creator, then please include a link to my profile, if you don't mind.
