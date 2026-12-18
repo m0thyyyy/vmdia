@@ -2,6 +2,7 @@
 
 set -eo pipefail
 
+. /etc/os-release
 file=$1
 verbose=$2
 output=""
@@ -21,10 +22,13 @@ output_4='
  ⢀⣀ ⡀⢀ ⡀⣀ ⡇      ⡇         ⣀⣀  ⢀⣀ ⡀⢀    ⣰⡀ ⠄ ⣀⣀  ⢀⡀   ⣏⡉   ⣇⡀ ⣰⡀ ⣰⡀ ⣀⡀ ⢀⣀   ⡜  ⡜ ⡀⢀ ⢀⣀   ⡀⣀ ⡀⢀
  ⠣⠤ ⠣⠼ ⠏  ⠣   ⠉⠉ ⠇   ⠉⠉ ⠉⠉ ⠇⠇⠇ ⠣⠼ ⠜⠣ ⠉⠉ ⠘⠤ ⠇ ⠇⠇⠇ ⠣⠭   ⠤⠜   ⠇⠸ ⠘⠤ ⠘⠤ ⡧⠜ ⠭⠕: ⠎  ⠎  ⣑⡺ ⠣⠼ ⠶ ⠏  ⠣⠼
 '
-collision="0"
-
+output_5='
+ ⠄ ⣀⡀ ⣰⡁ ⢀⡀
+ ⠇ ⠇⠸ ⢸  ⠣⠜
+'
 commands() {
 
+        echo "OS: $PRETTY_NAME"
         output_1+=" $(ip neigh show)"
         ip=$(ip neigh show | awk  '/lladdr/ {print $1, $5}' | sort -u | awk '{print $1}' | sort | uniq -d)
         if [[ -z $ip ]]; then
@@ -52,10 +56,12 @@ commands() {
         else
                 echo "HTTPS connection is unreachable"
         fi
+
+        output_5+=" $PRETTY_NAME"$'\n'"$(ip addr show | grep -E 'link/ether|inet ')"
 }
 commands
 
-output="$output_1 $output_2 $output_3 $output_4"
+output="$output_5 $output_1 $output_2 $output_3 $output_4"
 
 if [[ -z $file ]]; then
         echo "done."
